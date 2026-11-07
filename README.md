@@ -23,11 +23,17 @@ Para que um funcionário seja criado, é necessário que:
 
 * A matrícula seja um número inteiro maior que zero;
 * O CPF contenha exatamente 11 dígitos numéricos;
-* O nome e o cargo estejam preenchidos;
+* Todos os atributos estejam preenchidos;
 * O salário seja um número finito e maior que zero.
 
 A classe também possui o atributo `ativo`, que indica se o funcionário está em
 atividade e será utilizado futuramente no desligamento de funcionários.
+
+
+A utilização do salário no tipo float será mantida nessa fase, pois ainda não há operações financeiras. Assim que iniciar tais operações o tipo poderá exigir Decimal.
+
+A validação do CPF nesta etapa, é apenas estrutural. A implementação e a verificação dos verificadores do CPF serão feitos em próximas etapas. Portanto, o sistema pode aceitar números que não correspondem a um CPF válido.
+
 
 ## Decisões de implementação
 
@@ -41,7 +47,7 @@ etapas do projeto.
 
 Utilizei dois tipos de exceções:
 
-* `TypeError`: quando a matrícula informada não é do tipo inteiro;
+* `TypeError`: quando o preenchimento informado pelo usuário não atende o tipo estabelecido para aquele atributo;
 * `ValueError`: quando um valor não atende às regras estabelecidas.
 
 Essa separação permite identificar melhor a origem dos erros durante a execução.
@@ -57,12 +63,6 @@ rejeitar valores como `nan` e infinito.
 ## Como executar
 
 O projeto utiliza Python 3.15.2
-
-Para executar os exemplos de cadastro e validação:
-
-```bash
-python3 main.py
-```
 
 Para executar os testes automatizados, após instalar o `pytest`:
 
