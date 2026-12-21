@@ -10,3 +10,12 @@ class GestorFuncionario:
         if funcionario.id_funcionario in self.funcionarios:
             raise ValueError("Matrícula já cadastrada!")
         self.funcionarios[funcionario.id_funcionario] = funcionario
+
+    def buscar(self, id_funcionario):
+        if type(id_funcionario) is not int:
+            raise TypeError("Tipo incorreto! O id_funcionario precisa ser inteiro!")
+        if id_funcionario <= 0:     
+            raise ValueError("O id_funcionario deve ser maior que zero!")
+        if id_funcionario not in self.funcionarios:
+            raise KeyError("Chave não cadastrada! Tente novamente!")
+        return self.funcionarios[id_funcionario]
