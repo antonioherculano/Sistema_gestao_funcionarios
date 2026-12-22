@@ -4,6 +4,7 @@ from funcionario import Funcionario
 class GestorFuncionario:
     def __init__(self):
         self.funcionarios = {}
+        
     def cadastrar(self, funcionario: Funcionario):
         if not isinstance(funcionario, Funcionario):
             raise TypeError("Tipo incorreto! Utilize somente um objeto Funcionario!")

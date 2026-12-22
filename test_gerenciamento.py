@@ -2,10 +2,12 @@ import pytest
 from funcionario import Funcionario
 from gerenciamento import GestorFuncionario
 
+"""Teste da Classe GestorFuncionario"""
 
 def test_inicializacao():
     gestor = GestorFuncionario()
     assert gestor.funcionarios == {}, "O dicionário não está vazio!" 
+""" teste do metodo cadastrar()"""
 
 def test_funcionamento_do_cadastro():
     funcionario = Funcionario(1, "Antonio", "00000000000", "Gerente", 3100.00)
@@ -47,3 +49,60 @@ def test_verificar_integridade():
         gestor.cadastrar(funcionario2)
     assert gestor.funcionarios[funcionario1.id_funcionario] is funcionario1,"Ocorreu alteração!"
     assert len(gestor.funcionarios) == 1,"Ocorreu alteração na quantidade!"
+
+"""Teste do metodo buscar()"""
+
+def test_buscar_funcionario():
+    gestor = GestorFuncionario()
+    funcionario = Funcionario(1, "Antonio", "00000000000", "Gerente", 3100.00)
+    gestor.cadastrar(funcionario)
+    busca = gestor.buscar(1)
+    assert busca is funcionario, "Busca incorreta!"
+
+def test_buscar_integridade_dados():
+    gestor = GestorFuncionario()
+    funcionario1 = Funcionario(1, "Antonio", "00000000000", "Gerente", 3100.00)
+    funcionario2 = Funcionario(2, "Arthur", "00000003000", "Analista", 4000.00)
+    gestor.cadastrar(funcionario1)
+    gestor.cadastrar(funcionario2)
+    gestor.buscar(1)
+    with pytest.raises(KeyError):
+        gestor.buscar(3)
+    assert gestor.funcionarios[funcionario1.id_funcionario] is funcionario1, "Ocorreu alteracao!"
+    assert gestor.funcionarios[funcionario2.id_funcionario] is funcionario2, "Ocorreu alteracao!"
+    assert len(gestor.funcionarios) == 2, "A quantidade de cadastros foi alterada!"
+
+def test_buscar_matricula_inexistente():
+    gestor = GestorFuncionario()
+    with pytest.raises(KeyError):
+        gestor.buscar(1)
+
+def test_buscar_tipo_string():
+    gestor = GestorFuncionario()
+    with pytest.raises(TypeError):
+        gestor.buscar("1")
+
+def test_buscar_tipo_bool():
+    gestor = GestorFuncionario()
+    with pytest.raises(TypeError):
+        gestor.buscar(True)
+
+def test_buscar_tipo_float():
+    gestor = GestorFuncionario()
+    with pytest.raises(TypeError):
+        gestor.buscar(1.0)
+
+def test_buscar_tipo_none():
+    gestor = GestorFuncionario()
+    with pytest.raises(TypeError):
+        gestor.buscar(None)
+
+def test_buscar_matricula_negativa():
+    gestor = GestorFuncionario()
+    with pytest.raises(ValueError):
+        gestor.buscar(-1)
+
+def test_buscar_matricula_zero():
+    gestor = GestorFuncionario()
+    with pytest.raises(ValueError):
+        gestor.buscar(0)
