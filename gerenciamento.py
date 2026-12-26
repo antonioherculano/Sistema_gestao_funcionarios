@@ -20,3 +20,6 @@ class GestorFuncionario:
         if id_funcionario not in self.funcionarios:
             raise KeyError("Chave não cadastrada! Tente novamente!")
         return self.funcionarios[id_funcionario]
+
+    def listar(self):
+        return list(self.funcionarios.values())
