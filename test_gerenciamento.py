@@ -106,3 +106,20 @@ def test_buscar_matricula_zero():
     gestor = GestorFuncionario()
     with pytest.raises(ValueError):
         gestor.buscar(0)
+
+"""Testes do método listar()"""
+
+def test_listar_funcionarios():
+    gestor = GestorFuncionario()
+    funcionario1 = Funcionario(1,"Antonio","00012300012","gerente",4000)
+    funcionario2 = Funcionario(2,"Leka","12300012300","dentista", 8100)
+    gestor.cadastrar(funcionario1)
+    gestor.cadastrar(funcionario2)
+    lista = gestor.listar()
+    assert len(lista) == 2, "Nao listou todos!"
+    assert lista[0] is funcionario1, "Nao sao iguais!"
+    assert lista[1] is funcionario2, "Nao sao iguais!"
+
+def test_listar_lista_vazia():
+    gestor = GestorFuncionario()
+    assert gestor.listar() == [], "Nao esta vazia!"
